@@ -1,0 +1,32 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+@host = https://localhost:7549
+
+### Get all books
+GET {{host}}/books
+
+### Get a single book
+GET {{host}}/books/6726fa45-106d-449c-a0f2-25ff16303821
+
+### Create a new book
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "The Pragmatic Programmer",
+  "author": "Andrew Hunt, David Thomas",
+  "price": 42.00
+}
+
+@bookId =  "6726fa45-106d-449c-a0f2-25ff16303821"
+### Update an existing book
+PUT {{host}}/books/6726fa45-106d-449c-a0f2-25ff16303821
+Content-Type: application/json
+
+{
+  "title": "The Pragmatic Programmer (2nd Edition)",
+  "author": "Andrew Hunt, David Thomas",
+  "price": 49.00
+}
+
+### Delete a book
+DELETE {{host}}/books/{{bookId}}
